@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — Reconly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scrim"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="url(#navGrad)"/>
+        <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <defs><linearGradient id="navGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+      </svg>
+      <span class="wordmark">Reconly</span>
+    </a>
+    <ul class="nav-links">
+      <li class=""><a class="top-link" href="index.html">Home</a></li>
+      <li class="dropdown ">
+        <a class="top-link" href="platform.html">Platform ▾</a>
+        <div class="dropdown-menu">
+          <a href="platform.html#upload">Upload Sources</a>
+          <a href="platform.html#review">Review Queue</a>
+          <a href="platform.html#report">Executive Report</a>
+        </div>
+      </li>
+      <li class="active"><a class="top-link" href="how-it-works.html">How It Works</a></li>
+      <li class=""><a class="top-link" href="documentation.html">Documentation</a></li>
+      <li class=""><a class="top-link" href="about.html">About</a></li>
+      <li class=""><a class="top-link" href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="platform.html">Run a Reconciliation →</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>THE MECHANICS</span>
+    <h1 class="page-title">Not a VLOOKUP. <span class="accent">A matching engine.</span></h1>
+    <p class="page-sub">Here's exactly what happens between upload and answer.</p>
+    <div class="hero-ctas"><a class="btn-primary" href="platform.html">Try It Live →</a></div>
+  </div>
+</header>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="section-tag">MATCHING</span><h2>Two passes, in order.</h2></div>
+    <div class="why-grid">
+      <div class="why-item panel reveal"><h4>Pass 1 — Exact ID</h4><p>If both sources share a transaction/invoice ID, match directly. Fast, certain, no review needed.</p></div>
+      <div class="why-item panel reveal"><h4>Pass 2 — Fuzzy Match</h4><p>For everything left: score candidates on counterparty-name similarity, date proximity, and amount closeness. The best-scoring candidate above threshold is proposed as a match.</p></div>
+      <div class="why-item panel reveal"><h4>What's Left</h4><p>Genuine exceptions — categorized as Short Payment, Missing Settlement, Unrecorded Receipt, or Timing Difference, each with a reason.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal"><span class="section-tag">WHY IT MATTERS</span><h2>The old way vs. Reconly.</h2></div>
+    <div class="panel reveal" style="overflow-x:auto;">
+      <table class="compare-table">
+        <tr><th>Step</th><th>Manual Excel Reconciliation</th><th>Reconly</th></tr>
+        <tr><td>Matching</td><td>VLOOKUP on exact reference — breaks on any mismatch</td><td class="win">Confidence-scored fuzzy matching, explained</td></tr>
+        <tr><td>Uncertain cases</td><td>Manually reviewed row by row, easy to miss patterns</td><td class="win">Surfaced in a review queue with reasoning</td></tr>
+        <tr><td>Leakage claims</td><td>Often overstated — unmatched ≠ confirmed loss</td><td class="win">Confirmed vs. Potential kept separate</td></tr>
+        <tr><td>Output</td><td>Raw spreadsheet, ad hoc formatting</td><td class="win">Structured dashboard + executive PDF</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="url(#footGrad)"/>
+          <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs><linearGradient id="footGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+        </svg>
+        <span class="wordmark">Reconly</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);">Intelligent Reconciliation &amp; Leakage Detection</div>
+    </div>
+    <div class="bottom-row">
+      <span>© 2026 Reconly. Built by Jaya Agarwal.</span>
+      <span class="mono">TWO RECORDS. ONE TRUTH.</span>
+    </div>
+  </div>
+</footer>
+<script src="common.js"></script>
+</body>
+</html>

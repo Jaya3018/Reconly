@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reconly — Two Records. One Truth.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scrim"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="url(#navGrad)"/>
+        <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <defs><linearGradient id="navGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+      </svg>
+      <span class="wordmark">Reconly</span>
+    </a>
+    <ul class="nav-links">
+      <li class="active"><a class="top-link" href="index.html">Home</a></li>
+      <li class="dropdown ">
+        <a class="top-link" href="platform.html">Platform ▾</a>
+        <div class="dropdown-menu">
+          <a href="platform.html#upload">Upload Sources</a>
+          <a href="platform.html#review">Review Queue</a>
+          <a href="platform.html#report">Executive Report</a>
+        </div>
+      </li>
+      <li class=""><a class="top-link" href="how-it-works.html">How It Works</a></li>
+      <li class=""><a class="top-link" href="documentation.html">Documentation</a></li>
+      <li class=""><a class="top-link" href="about.html">About</a></li>
+      <li class=""><a class="top-link" href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="platform.html">Run a Reconciliation →</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>RECONCILIATION &amp; LEAKAGE INTELLIGENCE</span>
+    <h1 class="page-title">Two records. <span class="accent">One truth.</span></h1>
+    <p class="page-sub">Automatically reconcile disconnected financial records, investigate mismatches, and uncover potential revenue leakage — with the reasoning shown, not hidden.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="platform.html">Run a Reconciliation →</a>
+      <a class="btn-secondary" href="how-it-works.html">See How It Works</a>
+    </div>
+
+    <div class="panel dash-preview reveal" style="margin-top:52px;">
+      <div class="dash-head">
+        <span class="mono" style="font-size:12px;color:var(--text-muted);">RECONLY / SAMPLE-SESSION</span>
+        <span class="mono" style="color:var(--sage);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;"><span style="width:6px;height:6px;border-radius:50%;background:var(--sage);display:inline-block;"></span>LIVE ENGINE</span>
+      </div>
+      <div class="dash-body">
+        <div class="panel kpi-card"><span class="badge b-leak">CONFIRMED</span><div class="serif" style="font-size:20px;font-weight:700;margin-top:8px;">₹36,660</div><div style="font-size:11px;color:var(--text-dim);">Confirmed Leakage</div></div>
+        <div class="panel kpi-card"><span class="badge b-watch">POTENTIAL</span><div class="serif" style="font-size:20px;font-weight:700;margin-top:8px;">₹2,06,000</div><div style="font-size:11px;color:var(--text-dim);">Under Review</div></div>
+        <div class="panel kpi-card"><span class="badge b-good">AUTO</span><div class="serif" style="font-size:20px;font-weight:700;margin-top:8px;">80%</div><div style="font-size:11px;color:var(--text-dim);">Auto-Match Rate</div></div>
+        <div class="panel kpi-card"><span class="badge b-watch">QUEUE</span><div class="serif" style="font-size:20px;font-weight:700;margin-top:8px;">10</div><div style="font-size:11px;color:var(--text-dim);">Need Review</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">THE PROBLEM</span>
+      <h2>Disconnected systems don't reconcile themselves.</h2>
+      <p>Organizations lose time and money matching transactions across systems that were never designed to talk to each other — sales ledgers, distributor statements, bank settlements. Rule-based Excel matching (VLOOKUP, exact-string matching) breaks the moment references, dates, names, or amounts don't align perfectly. Which is most of the time.</p>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">HOW IT WORKS</span>
+      <h2>Upload → Match → Review → Quantify.</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-card panel reveal"><div class="step-num">01</div><h4>Upload &amp; Auto-Map</h4><p>Two files, any column naming — the schema is detected automatically.</p></div>
+      <div class="step-card panel reveal"><div class="step-num">02</div><h4>Match</h4><p>Exact ID match first, then confidence-scored fuzzy matching on party, date, and amount.</p></div>
+      <div class="step-card panel reveal"><div class="step-num">03</div><h4>Review</h4><p>Uncertain matches are surfaced with reasoning — nothing is silently treated as fact.</p></div>
+      <div class="step-card panel reveal"><div class="step-num">04</div><h4>Quantify</h4><p>Confirmed leakage vs. potential exposure, broken down by counterparty and category.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">WHY IT'S DIFFERENT</span>
+      <h2>Confidence, shown — not assumed.</h2>
+      <p>Most matching tools silently guess. Reconly doesn't.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item panel reveal"><h4>Confirmed vs. Potential</h4><p>An unmatched ₹10L transaction isn't automatically ₹10L of leakage. It could be timing, missing data, or legitimate. Reconly keeps these numbers separate until a human confirms.</p></div>
+      <div class="why-item panel reveal"><h4>Explainable Matching</h4><p>Every fuzzy match shows its reasoning — party similarity, date gap, amount gap — so you can see exactly why two records were paired, not just that they were.</p></div>
+      <div class="why-item panel reveal"><h4>A Real Review Queue</h4><p>Medium and low-confidence matches wait for a decision. Approve, reject, or mark resolved — the system stays defensible, not a black box.</p></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat panel reveal"><div class="num">2</div><div class="lbl">Matching passes — exact ID, then confidence-scored fuzzy</div></div>
+      <div class="stat panel reveal"><div class="num">3</div><div class="lbl">Confidence tiers surfaced for every uncertain match</div></div>
+      <div class="stat panel reveal"><div class="num">100%</div><div class="lbl">Of leakage claims traceable to a specific record pair</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="url(#footGrad)"/>
+          <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs><linearGradient id="footGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+        </svg>
+        <span class="wordmark">Reconly</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);">Intelligent Reconciliation &amp; Leakage Detection</div>
+    </div>
+    <div class="bottom-row">
+      <span>© 2026 Reconly. Built by Jaya Agarwal.</span>
+      <span class="mono">TWO RECORDS. ONE TRUTH.</span>
+    </div>
+  </div>
+</footer>
+<script src="common.js"></script>
+</body>
+</html>

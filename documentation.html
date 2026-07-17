@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — Reconly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scrim"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="url(#navGrad)"/>
+        <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <defs><linearGradient id="navGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+      </svg>
+      <span class="wordmark">Reconly</span>
+    </a>
+    <ul class="nav-links">
+      <li class=""><a class="top-link" href="index.html">Home</a></li>
+      <li class="dropdown ">
+        <a class="top-link" href="platform.html">Platform ▾</a>
+        <div class="dropdown-menu">
+          <a href="platform.html#upload">Upload Sources</a>
+          <a href="platform.html#review">Review Queue</a>
+          <a href="platform.html#report">Executive Report</a>
+        </div>
+      </li>
+      <li class=""><a class="top-link" href="how-it-works.html">How It Works</a></li>
+      <li class="active"><a class="top-link" href="documentation.html">Documentation</a></li>
+      <li class=""><a class="top-link" href="about.html">About</a></li>
+      <li class=""><a class="top-link" href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="platform.html">Run a Reconciliation →</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>METHODOLOGY</span>
+    <h1 class="page-title">Documentation.</h1>
+    <p class="page-sub">How matching, scoring, and classification actually work — including what's not built yet.</p>
+  </div>
+</header>
+
+<section style="padding-top:10px;">
+  <div class="wrap docs-grid">
+    <nav class="docs-nav">
+      <a href="#matching">Matching Algorithm</a>
+      <a href="#confidence">Confidence Scoring</a>
+      <a href="#taxonomy">Leakage Taxonomy</a>
+      <a href="#template">Upload Format</a>
+      <a href="#limitations">Known Limitations</a>
+      <a href="#stack">Tech Stack</a>
+    </nav>
+    <div>
+      <div class="docs-section reveal" id="matching">
+        <h3>Matching Algorithm</h3>
+        <p>Stage 1: exact match on a shared transaction ID where present. Stage 2: for unmatched records, candidates are scored on party-name similarity (sequence matching), date proximity, and amount closeness. The highest-scoring candidate above a 40-point threshold is proposed as a match.</p>
+      </div>
+      <div class="docs-section reveal" id="confidence">
+        <h3>Confidence Scoring</h3>
+        <table class="docs-table">
+          <tr><th>Tier</th><th>Score</th><th>Treatment</th></tr>
+          <tr><td>Exact</td><td>100</td><td>Shared transaction ID — auto-confirmed</td></tr>
+          <tr><td>High</td><td>80-99</td><td>Auto-confirmed, counted in Auto-Match Rate</td></tr>
+          <tr><td>Medium</td><td>60-79</td><td>Surfaced in Review Queue</td></tr>
+          <tr><td>Low</td><td>40-59</td><td>Surfaced in Review Queue</td></tr>
+        </table>
+      </div>
+      <div class="docs-section reveal" id="taxonomy">
+        <h3>Leakage Taxonomy</h3>
+        <p><strong>Confirmed Leakage</strong> — both records exist, amounts disagree (Short Payment). Hard evidence.</p>
+        <p><strong>Potential Exposure</strong> — no matching record found at all (Missing Settlement). Could be genuine non-payment, a timing gap, or a data issue — not counted as loss until reviewed.</p>
+        <p><strong>Informational</strong> — Timing Differences, Overpayments, and Unrecorded Receipts. Not leakage, but worth a look.</p>
+      </div>
+      <div class="docs-section reveal" id="template">
+        <h3>Upload Format</h3>
+        <p>Two Excel files. Columns are auto-detected — Transaction ID / Invoice Number / Ref, Date, Party / Vendor / Customer name, Amount. No fixed template required.</p>
+      </div>
+      <div class="docs-section reveal" id="limitations">
+        <h3>Known Limitations</h3>
+        <div class="limitation-box"><p><strong>Session-only memory.</strong> Review decisions (approve/reject) don't persist after a page refresh. A production version would need a database to remember them — and to learn recurring name-mappings and deduction patterns over time.</p></div>
+        <div class="limitation-box" style="margin-top:10px;"><p><strong>No live system connections.</strong> This reads Excel exports, not a live ERP or bank feed. Someone still exports the data first.</p></div>
+        <div class="limitation-box" style="margin-top:10px;"><p><strong>Tuned on illustrative data.</strong> The matching thresholds work well on the discrepancy patterns tested (short payments, missing settlements, timing gaps) but haven't been validated against messier real-world data with typos, multi-currency, or split payments.</p></div>
+      </div>
+      <div class="docs-section reveal" id="stack">
+        <h3>Tech Stack</h3>
+        <div class="tech-badges"><span>Python</span><span>Streamlit</span><span>Pandas</span><span>Plotly</span><span>difflib (fuzzy matching)</span><span>ReportLab</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="url(#footGrad)"/>
+          <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs><linearGradient id="footGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+        </svg>
+        <span class="wordmark">Reconly</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);">Intelligent Reconciliation &amp; Leakage Detection</div>
+    </div>
+    <div class="bottom-row">
+      <span>© 2026 Reconly. Built by Jaya Agarwal.</span>
+      <span class="mono">TWO RECORDS. ONE TRUTH.</span>
+    </div>
+  </div>
+</footer>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform — Reconly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scrim"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="url(#navGrad)"/>
+        <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <defs><linearGradient id="navGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+      </svg>
+      <span class="wordmark">Reconly</span>
+    </a>
+    <ul class="nav-links">
+      <li class=""><a class="top-link" href="index.html">Home</a></li>
+      <li class="dropdown active">
+        <a class="top-link" href="platform.html">Platform ▾</a>
+        <div class="dropdown-menu">
+          <a href="platform.html#upload">Upload Sources</a>
+          <a href="platform.html#review">Review Queue</a>
+          <a href="platform.html#report">Executive Report</a>
+        </div>
+      </li>
+      <li class=""><a class="top-link" href="how-it-works.html">How It Works</a></li>
+      <li class=""><a class="top-link" href="documentation.html">Documentation</a></li>
+      <li class=""><a class="top-link" href="about.html">About</a></li>
+      <li class=""><a class="top-link" href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="platform.html">Run a Reconciliation →</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>LIVE PLATFORM</span>
+    <h1 class="page-title">Run a reconciliation, <span class="accent">right here.</span></h1>
+    <p class="page-sub">Use the sample dataset for an instant demo, or upload your own two sources. Runs live.</p>
+  </div>
+</header>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="steps-row">
+      <a href="#upload" class="step-card panel reveal" id="upload"><div class="step-num">STEP 01</div><h4>Upload / Select</h4><p>Sample data or your own two Excel files.</p></a>
+      <a href="#review" class="step-card panel reveal" id="review"><div class="step-num">STEP 02</div><h4>Review Queue</h4><p>Approve or reject uncertain matches with full reasoning shown.</p></a>
+      <a href="#report" class="step-card panel reveal" id="report"><div class="step-num">STEP 03</div><h4>Executive Report</h4><p>Confirmed vs. potential leakage, downloadable as PDF.</p></a>
+    </div>
+
+    <div class="app-frame-wrap reveal">
+      <div class="app-frame-bar">
+        <span class="traffic t1"></span><span class="traffic t2"></span><span class="traffic t3"></span>
+        <span class="url">reconly-engine.streamlit.app</span>
+      </div>
+      <iframe id="engineFrame" src="https://reconly-engine-m2prlmix7srw2kluske7ak.streamlit.app/?embed=true&embed_options=show_toolbar:false" loading="lazy" title="Reconly Engine"></iframe>
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--text-dim);text-align:center;">Trouble loading? <a href="https://reconly-engine-m2prlmix7srw2kluske7ak.streamlit.app/" style="color:var(--copper);">Open the engine in a new tab →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="url(#footGrad)"/>
+          <path d="M9 14L18 20L9 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M31 14L22 20L31 26" stroke="#1C1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M17 22L19.5 25L23 19" stroke="#1C1410" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs><linearGradient id="footGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#E8A468"/><stop offset="1" stop-color="#C17A4F"/></linearGradient></defs>
+        </svg>
+        <span class="wordmark">Reconly</span>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);">Intelligent Reconciliation &amp; Leakage Detection</div>
+    </div>
+    <div class="bottom-row">
+      <span>© 2026 Reconly. Built by Jaya Agarwal.</span>
+      <span class="mono">TWO RECORDS. ONE TRUTH.</span>
+    </div>
+  </div>
+</footer>
+<script src="common.js"></script>
+</body>
+</html>
